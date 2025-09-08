@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title data-ar="السيرة الذاتية - حسن بابكر" data-en="CV - Hassan Babker">السيرة الذاتية - حسن بابكر</title>
+
+<!-- Cairo Font & Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --accent:#fffb00;
+  --bg1:#1cb;
+  --bg2:orange;
+  --glass:rgba(255,255,255,.1);
+  --glass-2:rgba(0,0,0,.35);
+  --text:#ffffff;
+  --ink:#111;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif; color:var(--text);
+  background: linear-gradient(-45deg, #ccc, #25c, #689, #286);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  line-height:1.8;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Header / Nav */
+.header{
+  position:sticky; top:0; z-index:1000;
+  background:rgba(0,0,0,.4); backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+.nav{
+  max-width:1100px; margin:auto; padding:10px 16px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.05rem;
+}
+.brand i{filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.menu{
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+}
+.menu a{
+  text-decoration:none; color:var(--text); font-weight:600;
+  padding:8px 12px; border-radius:999px; opacity:.85; transition:.2s;
+}
+.menu a:hover{opacity:1; background:var(--glass)}
+.menu a.active{background:rgba(255,255,255,.22)}
+.controls{display:flex; align-items:center; gap:8px}
+.btn{
+  border:0; border-radius:999px; cursor:pointer; font-weight:700;
+  padding:8px 14px; transition:.2s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-ghost{background:var(--glass); color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-lang{background:var(--accent); color:#000}
+.btn-lang:hover{transform:translateY(-1px)}
+/* Mobile */
+.burger{display:none}
+@media (max-width:820px){
+  .menu{display:none}
+  .menu.open{display:flex; flex-direction:column; align-items:stretch; width:100%}
+  .burger{display:inline-flex}
+  .nav{flex-wrap:wrap}
+}
+
+/* Layout */
+.container{max-width:1100px; margin:0 auto; padding:24px 16px 60px}
+section{
+  margin:22px auto 32px; padding:22px; border-radius:20px;
+  background:var(--glass); backdrop-filter:blur(10px);
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+h2{
+  text-align:center; color:var(--accent); font-size:1.5rem; margin-bottom:18px;
+  text-shadow:0 2px 10px rgba(0,0,0,.3)
+}
+.lead{opacity:.95}
+
+/* About */
+.hero{
+  display:grid; grid-template-columns:180px 1fr; gap:18px; align-items:center;
+}
+.profile{
+  width:180px; height:180px; border-radius:50%; object-fit:cover;
+  border:4px solid #fff; box-shadow:0 10px 24px rgba(0,0,0,.35)
+}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr; text-align:center}
+  .profile{margin:0 auto}
+}
+
+/* Skills */
+.skills .row{
+  display:flex; gap:14px; align-items:center; background:var(--glass-2);
+  padding:12px; border-radius:14px; margin-bottom:12px;
+}
+.badge{
+  min-width:86px; height:86px; display:flex; align-items:center; justify-content:center;
+  border-radius:16px; font-weight:700; text-align:center;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  box-shadow:0 10px 20px rgba(0,0,0,.28)
+}
+.skill-text{flex:1}
+
+/* Certificates */
+.cert{background:rgba(255,255,255,.15); border-left:5px solid var(--accent);
+  padding:14px; border-radius:14px; margin-bottom:14px}
+.cert img{width:160px; height:96px; object-fit:cover; border-radius:10px; border:3px solid rgba(255,255,255,.3); cursor:pointer}
+.cert button.btn-ghost{transition:0.3s;}
+.cert button.btn-ghost:hover{background:rgba(255,255,255,.3); transform:translateY(-2px);}
+
+/* Contact */
+.contact a{
+  display:flex; align-items:center; gap:10px; text-decoration:none;
+  background:rgba(255,255,255,.86); color:var(--ink); padding:10px 14px;
+  border-radius:12px; font-weight:700; margin:8px 0; transition:.2s
+}
+.contact a:hover{background:#fff}
+
+/* Popup */
+#popup{
+  position:fixed; inset:0; background:rgba(0,0,0,.9); display:none;
+  align-items:center; justify-content:center; z-index:2000
+}
+#popupImg{max-width:88%; max-height:80%; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#closeBtn{position:absolute; top:16px; right:24px; font-size:44px; color:#fff; cursor:pointer}
+
+/* Back to top */
+.to-top{
+  position:fixed; bottom:18px; inset-inline-end:18px; z-index:1200;
+  width:44px; height:44px; border-radius:50%; border:0; cursor:pointer;
+  display:none; align-items:center; justify-content:center; font-size:18px;
+  background:var(--accent); color:#000; box-shadow:0 10px 20px rgba(0,0,0,.35)
+}
+.to-top.show{display:flex}
+footer{opacity:.8; text-align:center; padding:24px 0}
+</style>
+</head>
+<body>
+<!-- Header -->
+<header class="header" id="top">
+  <nav class="nav" aria-label="Main">
+    <div class="brand">
+      <i class="fa-solid fa-user"></i>
+      <span data-ar="السيرة الذاتية - حسن بابكر" data-en="CV - Hassan Babker">السيرة الذاتية - حسن بابكر</span>
+    </div>
+    <button class="btn btn-ghost burger" id="burger" aria-expanded="false" aria-controls="menu">
+      <i class="fa-solid fa-bars"></i>
+      <span data-ar="القائمة" data-en="Menu">القائمة</span>
+    </button>
+    <div class="menu" id="menu">
+      <a href="#about" class="navlink active" data-ar="نبذة" data-en="About">نبذة</a>
+      <a href="#education" class="navlink" data-ar="التعليم" data-en="Education">التعليم</a>
+      <a href="#skills" class="navlink" data-ar="المهارات" data-en="Skills">المهارات</a>
+      <a href="#certificates" class="navlink" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+      <a href="#contact" class="navlink" data-ar="تواصل" data-en="Contact">تواصل</a>
+    </div>
+    <div class="controls">
+      <button id="langBtn" class="btn btn-lang" type="button"
+              data-ar="English" data-en="العربية">English</button>
+    </div>
+  </nav>
+</header>
+
+<!-- Content -->
+<main class="container">
+  <!-- About -->
+  <section id="about" aria-label="About">
+    <h2 data-ar="نبذة عني" data-en="About Me">نبذة عني</h2>
+    <div class="hero">
+      <img src="1.jpg" alt="صورة حسن بابكر" class="profile" loading="lazy">
+      <p class="lead"
+         data-ar="أنا حسن بابكر، مطور واجهات أمامية ومهتم بتقنيات الويب الحديثة. أدمج بين الإبداع والاحترافية في تصميم المشاريع والتطبيقات، وأمتلك خبرة في HTML وJavaScript وتنظيم المحتوى وتصميم واجهات تفاعلية. أحب العمل التطوعي والمبادرات المجتمعية وأسعى للتعلم المستمر وتقديم أعمال عالية الجودة."
+         data-en="I’m Hassan Babker, a front-end developer passionate about modern web technologies. I blend creativity with professionalism to craft smooth, practical apps, with strong skills in HTML and JavaScript and experience in content organization and interactive UI design. I enjoy volunteering, value continuous learning, and strive for high-quality work.">
+        أنا حسن بابكر، مطور واجهات أمامية ومهتم بتقنيات الويب الحديثة...
+      </p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" aria-label="Education">
+    <h2 data-ar="التعليم والخبرات" data-en="Education & Experience">التعليم والخبرات</h2>
+    <p data-ar="جامعة كسلا – كلية علوم الحاسوب وتقانة المعلومات. بكلاريوس علوم الحاسوب (متوقع التخرج: 2026)."
+       data-en="University of Kassala – Faculty of Computer Science & IT. BSc in Computer Science (Expected: 2026).">
+      جامعة كسلا – كلية علوم الحاسوب وتقانة المعلومات. بكلاريوس علوم الحاسوب (متوقع التخرج: 2026).
+    </p>
+    <p data-ar="الخبرات: تدريب في مشاريع الأمن السيبراني وتطوير الويب."
+       data-en="Experience: Training in cybersecurity and web development projects.">
+      الخبرات: تدريب في مشاريع الأمن السيبراني وتطوير الويب.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" aria-label="Skills">
+    <h2 data-ar="المهارات" data-en="Skills">المهارات</h2>
+    <div class="skills">
+      <div class="row">
+        <div class="badge">HTML</div>
+        <div class="skill-text" data-ar="بناء صفحات ويب تفاعلية منظمة." data-en="Build well-structured, interactive web pages.">بناء صفحات ويب تفاعلية منظمة.</div>
+      </div>
+      <div class="row">
+        <div class="badge">CSS</div>
+        <div class="skill-text" data-ar="تصميم عصري وجذاب مع اهتمام بالتجاوب." data-en="Modern, attractive design with responsive care.">تصميم عصري وجذاب مع اهتمام بالتجاوب.</div>
+      </div>
+      <div class="row">
+        <div class="badge">JavaScript</div>
+        <div class="skill-text" data-ar="وظائف ديناميكية وتجارب تفاعلية سلسة." data-en="Dynamic features and smooth interactivity.">وظائف ديناميكية وتجارب تفاعلية سلسة.</div>
+      </div>
+      <div class="row">
+        <div class="badge" data-ar="الأمن السيبراني" data-en="Cybersecurity">الأمن السيبراني</div>
+        <div class="skill-text" data-ar="تأمين الأنظمة وحماية البيانات الحساسة." data-en="Securing systems and protecting sensitive data.">تأمين الأنظمة وحماية البيانات الحساسة.</div>
+      </div>
+      <div class="row">
+        <div class="badge">IAM</div>
+        <div class="skill-text" data-ar="إدارة الهوية والتحكم بالوصول." data-en="Identity and Access Management.">إدارة الهوية والتحكم بالوصول.</div>
+      </div>
+      <div class="row">
+        <div class="badge" data-ar="تحليل الأنظمة" data-en="Systems Analysis">تحليل الأنظمة</div>
+        <div class="skill-text" data-ar="تخطيط وتحليل وتصميم حلول فعالة." data-en="Plan, analyze, and design effective solutions.">تخطيط وتحليل وتصميم حلول فعالة.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates" aria-label="Certificates">
+    <h2 data-ar="المؤهلات والشهادات" data-en="Certificates">المؤهلات والشهادات</h2>
+
+    <div class="cert">
+      <h3 data-ar="شهادة من مركز مدربي التدريب - Trainers Training Center" data-en="Certificate from Trainers Training Center">
+        شهادة من مركز مدربي التدريب - Trainers Training Center
+      </h3>
+      <p data-ar="أساسيات تصميم الويب باستخدام HTML و CSS (15 ساعة تدريبية) — 28/01/2025 - 11/02/2025"
+         data-en="Web Design Basics with HTML & CSS (15 training hours) — 28/01/2025 - 11/02/2025">
+        أساسيات تصميم الويب باستخدام HTML و CSS (15 ساعة تدريبية) — 28/01/2025 - 11/02/2025
+      </p>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <i class="fa-solid fa-certificate" style="font-size:32px; color:var(--accent)"></i>
+        <button class="btn btn-ghost" onclick="showPopup('2.jpg')"
+                data-ar="عرض الشهادة" data-en="View Certificate">عرض الشهادة</button>
+      </div>
+    </div>
+
+    <div class="cert">
+      <h3 data-ar="شهادة في التخطيط والتشريع - مؤسسة بذور للتنمية الاجتماعية" data-en="Planning & Legislation Certificate - Bdoor Social Development">
+        شهادة في التخطيط والتشريع - مؤسسة بذور للتنمية الاجتماعية
+      </h3>
+      <p data-ar="3/1/2025 - 10/1/2025" data-en="Jan 3, 2025 - Jan 10, 2025">3/1/2025 - 10/1/2025</p>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <i class="fa-solid fa-certificate" style="font-size:32px; color:var(--accent)"></i>
+        <button class="btn btn-ghost" onclick="showPopup('4.jpg')"
+                data-ar="عرض الشهادة" data-en="View Certificate">عرض الشهادة</button>
+      </div>
+    </div>
+
+    <div class="cert">
+      <h3 data-ar="شهادة دبلوم الذكاء الاصطناعي - MB Academy" data-en="AI Diploma Certificate - MB Academy">
+        شهادة دبلوم الذكاء الاصطناعي - MB Academy
+      </h3>
+      <p data-ar="تاريخ المنح: 12/5/2025" data-en="Award date: 12/5/2025">تاريخ المنح: 12/5/2025</p>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <i class="fa-solid fa-certificate" style="font-size:32px; color:var(--accent)"></i>
+        <button class="btn btn-ghost" onclick="showPopup('3.jpg')"
+                data-ar="عرض الشهادة" data-en="View Certificate">عرض الشهادة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-label="Contact">
+    <h2 data-ar="وسائل التواصل" data-en="Contact">وسائل التواصل</h2>
+    <div class="contact">
+      <a href="mailto:hassnbabiker06@gmail.com" target="_blank" rel="noopener">
+        <i class="fa-solid fa-envelope" aria-hidden="true" style="color:#ff6b6b"></i>
+        <span>hassnbabiker06@gmail.com</span>
+      </a>
+      <a href="https://wa.me/249125913953" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true" style="color:#25D366"></i>
+        <span>+249125913953</span>
+      </a>
+      <a href="tel:+249962779600">
+        <i class="fa-solid fa-phone" aria-hidden="true" style="color:#4db8ff"></i>
+        <span>+249962779600</span>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=100006800239095" target="_blank" rel="noopener">
+        <i class="fa-brands fa-facebook" aria-hidden="true" style="color:#3b5998"></i>
+        <span data-ar="ملفي على فيسبوك" data-en<span data-ar="ملفي على فيسبوك" data-en="My Facebook Profile">ملفي على فيسبوك</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small data-ar="© جميع الحقوق محفوظة" data-en="© All rights reserved">© جميع الحقوق محفوظة</small>
+</footer>
+
+<!-- Image Popup -->
+<div id="popup" role="dialog" aria-modal="true" aria-label="صورة الشهادة">
+  <span id="closeBtn" aria-label="close">&times;</span>
+  <img id="popupImg" alt="">
+</div>
+
+<!-- Back to top -->
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ---------- Language Toggle (AR <-> EN) ---------- */
+let currentLang = 'ar';
+const langBtn = document.getElementById('langBtn');
+
+function applyLanguage(lang){
+  currentLang = lang;
+  document.querySelectorAll('[data-ar]').forEach(el=>{
+    const txt = el.getAttribute('data-' + lang);
+    if (txt !== null) el.textContent = txt;
+  });
+  document.documentElement.lang = (lang === 'ar' ? 'ar' : 'en');
+  document.body.dir = (lang === 'ar' ? 'rtl' : 'ltr');
+  langBtn.textContent = (lang === 'ar' ? langBtn.getAttribute('data-ar') : langBtn.getAttribute('data-en'));
+  highlightSection();
+}
+langBtn.addEventListener('click',()=> applyLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', ()=>{
+  const opened = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', opened ? 'true' : 'false');
+});
+
+/* ---------- Smooth scroll ---------- */
+document.querySelectorAll('.navlink').forEach(link=>{
+  link.addEventListener('click', e=>{
+    const href = link.getAttribute('href');
+    if(!href || !href.startsWith('#')) return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if(!target) return;
+    const header = document.querySelector('.header');
+    const y = target.getBoundingClientRect().top + window.pageYOffset - (header.offsetHeight + 10);
+    window.scrollTo({top:y, behavior:'smooth'});
+    if (menu.classList.contains('open')) menu.classList.remove('open');
+  });
+});
+
+/* ---------- Active section highlighting ---------- */
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('.navlink')];
+
+function highlightSection(){
+  let idx = 0;
+  const offset = window.innerHeight * 0.33;
+  sections.forEach((sec,i)=>{
+    const top = sec.getBoundingClientRect().top;
+    if (top - offset < 0) idx = i;
+  });
+  links.forEach(a=>a.classList.remove('active'));
+  const id = sections[idx]?.id;
+  const active = links.find(a=>a.getAttribute('href') === '#' + id);
+  if (active) active.classList.add('active');
+}
+window.addEventListener('scroll', ()=>{
+  highlightSection();
+  document.getElementById('toTop').classList.toggle('show', window.scrollY > 500);
+});
+window.addEventListener('resize', highlightSection);
+window.addEventListener('load', highlightSection);
+
+/* ---------- Back to top ---------- */
+document.getElementById('toTop').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ---------- Image Popup ---------- */
+function showPopup(src){
+  const p = document.getElementById('popup');
+  document.getElementById('popupImg').src = src;
+  p.style.display = 'flex';
+}
+function closePopup(){ document.getElementById('popup').style.display='none' }
+document.getElementById('popup').addEventListener('click', (e)=>{
+  if(e.target.id === 'popup' || e.target.id === 'closeBtn') closePopup();
+});
+window.showPopup = showPopup; // expose for inline onclick
+
+/* ---------- Initial state ---------- */
+applyLanguage('ar'); // default Arabic
+</script>
+</body>
+</html>
